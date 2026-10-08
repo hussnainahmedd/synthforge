@@ -74,6 +74,80 @@ never blocks on API access. Flip to real Nemotron calls by setting
 - `GET /api/jobs/{job_id}` — status, scored pairs, quality report
 - `GET /api/download/{job_id}` — JSONL file download
 
+## Frontend vision (UI mock)
+
+The real UI will be built against the API contract above. This is the imagined
+look and flow — dark dev-tool "forge" aesthetic (near-black background, orange
+accents, mono score badges).
+
+**User journey:** `topic → live pipeline → results → quality report → download`
+
+### Screen 1 — Forge (topic input)
+
+```
+┌──────────────────────────────────────────────────────────┐
+│ 🔥 SynthForge   Turn any topic into a fine-tuning-ready… │
+├──────────────────────────────────────────────────────────┤
+│                                                          │
+│   Turn any topic into a                                  │
+│   fine-tuning-ready dataset                              │
+│                                                          │
+│   ┌────────────────────────────────────────────────┐     │
+│   │ e.g. quantum error correction        │ 10 │    │     │
+│   └────────────────────────────────────────────────┘     │
+│   [ 🔥 Forge dataset ]                                   │
+│                                                          │
+│   ① Tavily pulls fresh sources                           │
+│   ② Nemotron 3 Super generates Q&A pairs                  │
+│   ③ Nemotron 3 Ultra grades & filters                     │
+└──────────────────────────────────────────────────────────┘
+```
+
+### Screen 2 — Forging (live pipeline progress)
+
+```
+┌──────────────────────────────────────────────────────────┐
+│  Forging dataset for "quantum error correction"…         │
+│                                                          │
+│   ✓ Fetching fresh sources via Tavily (5 found)          │
+│   ⏳ Generating Q&A pairs — Nemotron 3 Super              │
+│   · Grading pairs — Nemotron 3 Ultra                      │
+│   · Filtering, deduping & exporting                       │
+└──────────────────────────────────────────────────────────┘
+```
+
+### Screen 3 — Dataset (results)
+
+```
+┌──────────────────────────────────────────────────────────┐
+│  ┌─────────┐ ┌─────────┐ ┌─────────┐ ┌─────────┐          │
+│  │   10    │ │    8    │ │    2    │ │    5    │          │
+│  │Generated│ │  Kept   │ │Rejected │ │ Sources │          │
+│  └─────────┘ └─────────┘ └─────────┘ └─────────┘          │
+│                                 [ ⬇ Download JSONL ]    │
+│  ┌────────────────────────────────────────────────┐     │
+│  │ What is a logical qubit?                       │     │
+│  │ A logical qubit is…                            │     │
+│  │ accuracy 5/5  helpfulness 4/5  clarity 5/5      │     │
+│  └────────────────────────────────────────────────┘     │
+└──────────────────────────────────────────────────────────┘
+```
+
+### Screen 4 — Quality report
+
+```
+┌──────────────────────────────────────────────────────────┐
+│  Quality report                                          │
+│  ┌────────────────────────────────────────────────┐     │
+│  │ ✗ Rejected — "Explain surface codes"           │     │
+│  │   reason: answer drifts from source material   │     │
+│  │   accuracy 2/5  helpfulness 3/5  clarity 4/5    │     │
+│  └────────────────────────────────────────────────┘     │
+│  Sources                                                 │
+│   • https://…   • https://…                              │
+└──────────────────────────────────────────────────────────┘
+```
+
 ## Project structure
 
 ```
