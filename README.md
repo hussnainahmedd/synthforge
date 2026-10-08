@@ -86,17 +86,9 @@ accents, mono score badges).
 
 ![Screen 1 — Forge: topic input](docs/mockups/screen-1-forge.png)
 
-### Screen 2 — Forging (live pipeline progress)
+### Screen 2 — Dataset (results)
 
-![Screen 2 — Forging: pipeline progress](docs/mockups/screen-2-forging.png)
-
-### Screen 3 — Dataset (results)
-
-![Screen 3 — Dataset: results](docs/mockups/screen-3-dataset.png)
-
-### Screen 4 — Quality report
-
-![Screen 4 — Report: quality report](docs/mockups/screen-4-report.png)
+![Screen 2 — Dataset: results](docs/mockups/screen-3-dataset.png)
 
 
 ## Project structure
