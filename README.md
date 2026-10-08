@@ -84,69 +84,20 @@ accents, mono score badges).
 
 ### Screen 1 — Forge (topic input)
 
-```
-┌──────────────────────────────────────────────────────────┐
-│ 🔥 SynthForge   Turn any topic into a fine-tuning-ready… │
-├──────────────────────────────────────────────────────────┤
-│                                                          │
-│   Turn any topic into a                                  │
-│   fine-tuning-ready dataset                              │
-│                                                          │
-│   ┌────────────────────────────────────────────────┐     │
-│   │ e.g. quantum error correction        │ 10 │    │     │
-│   └────────────────────────────────────────────────┘     │
-│   [ 🔥 Forge dataset ]                                   │
-│                                                          │
-│   ① Tavily pulls fresh sources                           │
-│   ② Nemotron 3 Super generates Q&A pairs                  │
-│   ③ Nemotron 3 Ultra grades & filters                     │
-└──────────────────────────────────────────────────────────┘
-```
+![Screen 1 — Forge: topic input](docs/mockups/screen-1-forge.png)
 
 ### Screen 2 — Forging (live pipeline progress)
 
-```
-┌──────────────────────────────────────────────────────────┐
-│  Forging dataset for "quantum error correction"…         │
-│                                                          │
-│   ✓ Fetching fresh sources via Tavily (5 found)          │
-│   ⏳ Generating Q&A pairs — Nemotron 3 Super              │
-│   · Grading pairs — Nemotron 3 Ultra                      │
-│   · Filtering, deduping & exporting                       │
-└──────────────────────────────────────────────────────────┘
-```
+![Screen 2 — Forging: pipeline progress](docs/mockups/screen-2-forging.png)
 
 ### Screen 3 — Dataset (results)
 
-```
-┌──────────────────────────────────────────────────────────┐
-│  ┌─────────┐ ┌─────────┐ ┌─────────┐ ┌─────────┐          │
-│  │   10    │ │    8    │ │    2    │ │    5    │          │
-│  │Generated│ │  Kept   │ │Rejected │ │ Sources │          │
-│  └─────────┘ └─────────┘ └─────────┘ └─────────┘          │
-│                                 [ ⬇ Download JSONL ]    │
-│  ┌────────────────────────────────────────────────┐     │
-│  │ What is a logical qubit?                       │     │
-│  │ A logical qubit is…                            │     │
-│  │ accuracy 5/5  helpfulness 4/5  clarity 5/5      │     │
-│  └────────────────────────────────────────────────┘     │
-└──────────────────────────────────────────────────────────┘
-```
+![Screen 3 — Dataset: results](docs/mockups/screen-3-dataset.png)
 
 ### Screen 4 — Quality report
 
-```
-┌──────────────────────────────────────────────────────────┐
-│  Quality report                                          │
-│  ┌────────────────────────────────────────────────┐     │
-│  │ ✗ Rejected — "Explain surface codes"           │     │
-│  │   reason: answer drifts from source material   │     │
-│  │   accuracy 2/5  helpfulness 3/5  clarity 4/5    │     │
-│  └────────────────────────────────────────────────┘     │
-│  Sources                                                 │
-│   • https://…   • https://…                              │
-└──────────────────────────────────────────────────────────┘
-```
+![Screen 4 — Report: quality report](docs/mockups/screen-4-report.png)
+
 
 ## Project structure
 
